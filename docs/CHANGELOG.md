@@ -4,7 +4,7 @@
 
 - **What:** The Priest column labels the quiet prayers "Quietly."
 - **Why:** Those prayers are said in a low voice. They are not secret.
-- **How:** Replace the Hapgood rubric word in `priest-column.ts`. Hash pending.
+- **How:** Replace the Hapgood rubric word in `priest-column.ts`. Hash `96e80879f1e3a39d5f2e96a44ea2cb59b03a7237`.
 
 ## Unreleased: Priest and Commentary columns
 

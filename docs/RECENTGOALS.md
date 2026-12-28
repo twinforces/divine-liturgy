@@ -4,7 +4,7 @@
 
 - **What:** The Priest column says "Quietly" where the quiet prayers begin.
 - **Why:** The prayers are said quietly. Calling them secret was a joke that does not belong in the reader.
-- **How:** Change the label in `priest-column.ts`. Hash pending.
+- **How:** Change the label in `priest-column.ts`. Hash `96e80879f1e3a39d5f2e96a44ea2cb59b03a7237`.
 
 ## Slice 11: Priest and Commentary columns
 
