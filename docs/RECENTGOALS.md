@@ -1,5 +1,35 @@
 # RECENTGOALS
 
+## Slice 11: Priest and Commentary columns
+
+- **What:** Optional Priest and Commentary columns sit beside the pew text. Priest carries Hapgood's quiet prayers and altar actions. Commentary explains those moments.
+- **Why:** The mysterious things at the altar were missing from the follow-along. The pew printout still needs to stay short when the columns are off.
+- **How:** Overlay keyed by block id, toolbar toggles default off, Basil prayers on Basil days. Hash pending.
+
+## Slice 10: Basil days and the close
+
+- **What:** The date chooses Chrysostom or Basil. The close now includes Let our mouths be filled, the prayer behind the ambo, Blessed be the name of the Lord, the dismissal, many years, and the reader's prayers of thanksgiving.
+- **Why:** Basil is served on appointed days. The book was stopping while the male chanter was still saying the end of the Liturgy.
+- **How:** Calendar rule, Basil overlay, closing blocks, date field. Hash pending.
+
+## Slice 9: pre-communion prayers
+
+- **What:** After the communion hymn the people say the spoken prayers before approaching: I believe, O Lord; Of your Mystical Supper, receive me today; and not unto judgment.
+- **Why:** The follow-along jumped from the communion hymn to "draw near" and skipped the prayer this parish says around Communion.
+- **How:** Three spoken people blocks. Hapgood PD, original modern English, traditional Greek. Hash pending.
+
+## Slice 8: table of contents
+
+- **What:** Contents at the top of the reader for the major sections, including the Nicene Creed and the Lord's Prayer.
+- **Why:** A pew reader needs the landmarks without scrolling the whole Liturgy.
+- **How:** `src/model/sections.ts`, snapshot `sections`, Contents nav. Hash pending.
+
+## Slice 7: spoken Orthodox Lord's Prayer
+
+- **What:** The Lord's Prayer is a spoken paragraph in the Orthodox form: in the heavens, temptation, and the evil one. English first, then Greek.
+- **Why:** This parish says the prayer. Searching for "temptation" failed while the word was split across chant syllables.
+- **How:** No chant on `our-father` or `our-father-greek`. Hash pending.
+
 ## Slice 6: Dynamis echo, no catechumen dismissal, triple fervent Kyrie
 
 - **What:** After Dynamis the choir answers Dynamis, then the last Trisagion. The catechumen dismissal is gone; the faithful litany remains. The fervent response is three Kyrie eleisons.

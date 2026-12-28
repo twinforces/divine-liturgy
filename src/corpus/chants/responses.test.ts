@@ -27,8 +27,6 @@ const SUNG_RESPONSES = [
   "one-is-holy",
   "we-have-seen",
   "blessed-is-he",
-  "our-father",
-  "our-father-greek",
   "grant-this-1",
   "to-thee-o-lord-2",
   "and-with-thy-spirit-2",
@@ -80,6 +78,17 @@ describe("ordinary responses beyond Kyrie", () => {
     expect(chantForBlock("cherubic")).toBeUndefined();
     expect(chantForBlock("antiphon-1-psalm")).toBeUndefined();
     expect(chantForBlock("megalynarion")).toBeUndefined();
+  });
+
+  it("leaves the Lord's Prayer spoken, not engraved", () => {
+    expect(chantForBlock("our-father")).toBeUndefined();
+    expect(chantForBlock("our-father-greek")).toBeUndefined();
+  });
+
+  it("leaves the pre-communion prayers spoken, not engraved", () => {
+    expect(chantForBlock("i-believe-communion")).toBeUndefined();
+    expect(chantForBlock("mystical-supper")).toBeUndefined();
+    expect(chantForBlock("not-unto-judgment")).toBeUndefined();
   });
 
   it("newly chanted responses carry Greek in the corpus", () => {

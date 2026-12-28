@@ -1,6 +1,7 @@
 import { serviceForDate } from "../corpus/assemble";
 import { nextSundayIso } from "../model/calendar";
 import { resolveService } from "../model/resolve";
+import { sectionsFor, type ServiceSection } from "../model/sections";
 import type { Dialect, ParishOverride, ResolvedBlock, Service } from "../model/types";
 
 const STORAGE_KEY = "divine-liturgy.overrides";
@@ -10,9 +11,12 @@ export type Snapshot = {
   showGreek: boolean;
   showPhonetic: boolean;
   showChant: boolean;
+  showPriest: boolean;
+  showCommentary: boolean;
   dateIso: string;
   service: Service;
   blocks: ResolvedBlock[];
+  sections: ServiceSection[];
 };
 
 type Listener = () => void;
@@ -26,6 +30,8 @@ export class LiturgyReaderViewModel {
   showGreek = true;
   showPhonetic = false;
   showChant = true;
+  showPriest = false;
+  showCommentary = false;
   dateIso: string;
   overrides: ParishOverride[] = [];
   private listeners = new Set<Listener>();
@@ -52,6 +58,12 @@ export class LiturgyReaderViewModel {
     this.emit();
   }
 
+  setDate(isoDate: string): void {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return;
+    this.dateIso = isoDate;
+    this.emit();
+  }
+
   toggleGreek(): void {
     this.showGreek = !this.showGreek;
     if (!this.showGreek) this.showPhonetic = false;
@@ -66,6 +78,16 @@ export class LiturgyReaderViewModel {
 
   toggleChant(): void {
     this.showChant = !this.showChant;
+    this.emit();
+  }
+
+  togglePriest(): void {
+    this.showPriest = !this.showPriest;
+    this.emit();
+  }
+
+  toggleCommentary(): void {
+    this.showCommentary = !this.showCommentary;
     this.emit();
   }
 
@@ -86,14 +108,18 @@ export class LiturgyReaderViewModel {
 
   private buildSnapshot(): Snapshot {
     const service = serviceForDate(this.dateIso);
+    const blocks = resolveService(service, this.dialect, this.overrides);
     return {
       dialect: this.dialect,
       showGreek: this.showGreek,
       showPhonetic: this.showPhonetic,
       showChant: this.showChant,
+      showPriest: this.showPriest,
+      showCommentary: this.showCommentary,
       dateIso: this.dateIso,
       service,
-      blocks: resolveService(service, this.dialect, this.overrides),
+      blocks,
+      sections: sectionsFor(blocks),
     };
   }
 

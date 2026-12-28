@@ -1,4 +1,5 @@
 import { chantForBlock } from "../corpus/chants";
+import { commentaryFor, priestNoteFor } from "../corpus/priest-column";
 import { scoresForBlock } from "../corpus/scores/dcs";
 import { phoneticGreek } from "./phonetic";
 import type {
@@ -45,6 +46,8 @@ export function resolveBlock(
     voice: parishVoice(block),
     chant: chantForBlock(block.id, dialect),
     scores: scores.length > 0 ? scores : undefined,
+    priest: priestNoteFor(block.id, dialect, dateIso),
+    commentary: commentaryFor(block.id, dateIso),
   };
 }
 

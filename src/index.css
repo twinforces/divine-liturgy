@@ -19,6 +19,14 @@ body {
   max-width: 58rem;
 }
 
+#root:has(.notes-layout) {
+  max-width: 78rem;
+}
+
+#root:has(.notes-layout.phonetic-layout) {
+  max-width: 92rem;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -49,7 +57,8 @@ body {
 }
 
 button,
-select {
+select,
+input {
   font: inherit;
 }
 
@@ -63,8 +72,41 @@ select {
   color: #5c5143;
 }
 
+.toc {
+  margin: 0.85rem 0 0.4rem;
+}
+
+.toc-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: #5c5143;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 1.25rem;
+}
+
+.toc li {
+  break-inside: avoid;
+  margin: 0.12rem 0;
+}
+
+.toc a {
+  color: #3d4f6f;
+}
+
+.section-title {
+  margin: 1.1rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
 .block {
   margin: 0.85rem 0;
+  scroll-margin-top: 0.75rem;
 }
 
 .role {
@@ -116,6 +158,44 @@ select {
 .role-rubric .en {
   font-style: italic;
   color: #5c5143;
+}
+
+.block-body.with-notes {
+  display: grid;
+  gap: 0.75rem 1.1rem;
+  align-items: start;
+}
+
+.block-body.show-priest.show-commentary {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.block-body.show-priest:not(.show-commentary),
+.block-body.show-commentary:not(.show-priest) {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.col-label {
+  margin: 0 0 0.15rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a6a52;
+}
+
+.priest-note,
+.commentary-note {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.92rem;
+}
+
+.priest-note {
+  color: #3d3428;
+}
+
+.commentary-note {
+  color: #4a4034;
 }
 
 .kind-variable {
@@ -200,6 +280,16 @@ select {
   .greek-phonetic {
     grid-template-columns: 1fr;
   }
+
+  .block-body.show-priest.show-commentary,
+  .block-body.show-priest:not(.show-commentary),
+  .block-body.show-commentary:not(.show-priest) {
+    grid-template-columns: 1fr;
+  }
+
+  .toc ol {
+    columns: 1;
+  }
 }
 
 @media print {
@@ -226,6 +316,10 @@ select {
   }
 
   .score-links ul {
+    columns: 2;
+  }
+
+  .toc ol {
     columns: 2;
   }
 }

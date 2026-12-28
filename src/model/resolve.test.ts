@@ -86,6 +86,39 @@ describe("dated Sunday overlay", () => {
   });
 });
 
+describe("Basil and the close", () => {
+  it("keeps Chrysostom on 3 January 2027 and prints the chanter's close", () => {
+    const service = serviceForDate("2027-01-03");
+    const blocks = resolveService(service, "hapgood");
+    expect(service.title).toMatch(/Chrysostom/);
+    expect(blocks.find((b) => b.id === "megalynarion")?.en).toMatch(/truly meet/);
+    expect(blocks.find((b) => b.id === "blessed-be-the-name")?.en).toMatch(
+      /Blessed be the Name of the Lord/,
+    );
+    expect(blocks.find((b) => b.id === "many-years")?.el).toMatch(/πολλὰ ἔτη/);
+    expect(blocks.find((b) => b.id === "thanksgiving-1")?.en).toMatch(
+      /I thank thee, O Lord my God/,
+    );
+    expect(blocks.find((b) => b.id === "dismissal")?.en).toMatch(/John Chrysostom/);
+  });
+
+  it("serves Basil on 1 January and on the Sunday of Orthodoxy", () => {
+    const basil = serviceForDate("2027-01-01");
+    const blocks = resolveService(basil, "modern");
+    expect(basil.title).toMatch(/Basil/);
+    expect(blocks.find((b) => b.id === "megalynarion")?.en).toMatch(
+      /all creation rejoices/,
+    );
+    expect(blocks.find((b) => b.id === "dismissal")?.en).toMatch(/Basil the Great/);
+    expect(blocks.find((b) => b.id === "dismissal")?.en).toMatch(/^May Christ/);
+    expect(blocks.find((b) => b.id === "dismissal")?.en).not.toMatch(/rose from the dead/);
+
+    const lent = resolveService(serviceForDate("2027-03-21"), "hapgood");
+    expect(lent.find((b) => b.id === "megalynarion")?.en).toMatch(/In thee rejoiceth/);
+    expect(serviceForDate("2027-04-25").title).toMatch(/Chrysostom/);
+  });
+});
+
 describe("parish voice and phonetics", () => {
   it("Lord have mercy is Greek; Grant this is English", () => {
     const blocks = resolveService(serviceForDate("2027-01-03"), "modern");
@@ -94,6 +127,11 @@ describe("parish voice and phonetics", () => {
     expect(blocks.find((b) => b.id === "grant-this-1")?.en).toBe("Grant this, O Lord.");
     expect(blocks.find((b) => b.id === "our-father")?.voice).toBe("en");
     expect(blocks.find((b) => b.id === "our-father-greek")?.voice).toBe("el");
+    expect(blocks.find((b) => b.id === "our-father")?.en).toMatch(/in the heavens/);
+    expect(blocks.find((b) => b.id === "our-father")?.en).toMatch(/temptation/);
+    expect(blocks.find((b) => b.id === "our-father")?.en).toMatch(/evil one/);
+    expect(blocks.find((b) => b.id === "our-father")?.chant).toBeUndefined();
+    expect(blocks.find((b) => b.id === "our-father-greek")?.chant).toBeUndefined();
     expect(blocks.find((b) => b.id === "dynamis")?.el).toBe("Δύναμις.");
     expect(blocks.find((b) => b.id === "dynamis")?.voice).toBe("el");
     expect(blocks.find((b) => b.id === "dynamis-people")?.el).toBe("Δύναμις.");
@@ -108,6 +146,35 @@ describe("parish voice and phonetics", () => {
     );
   });
 
+  it("prints the spoken pre-communion prayers around Communion", () => {
+    const blocks = resolveService(serviceForDate("2027-01-03"), "modern");
+    const ids = blocks.map((b) => b.id);
+    const hymn = ids.indexOf("communion-hymn");
+    const believe = ids.indexOf("i-believe-communion");
+    const supper = ids.indexOf("mystical-supper");
+    const judgment = ids.indexOf("not-unto-judgment");
+    const invite = ids.indexOf("communion-invitation");
+    expect(hymn).toBeGreaterThan(-1);
+    expect(believe).toBe(hymn + 1);
+    expect(supper).toBe(believe + 1);
+    expect(judgment).toBe(supper + 1);
+    expect(invite).toBe(judgment + 1);
+    expect(blocks.find((b) => b.id === "mystical-supper")?.en).toMatch(
+      /receive me today/,
+    );
+    expect(blocks.find((b) => b.id === "mystical-supper")?.voice).toBe("en");
+    expect(blocks.find((b) => b.id === "mystical-supper")?.chant).toBeUndefined();
+    expect(blocks.find((b) => b.id === "i-believe-communion")?.chant).toBeUndefined();
+    expect(blocks.find((b) => b.id === "not-unto-judgment")?.chant).toBeUndefined();
+    const hapgood = resolveService(serviceForDate("2027-01-03"), "hapgood");
+    expect(hapgood.find((b) => b.id === "mystical-supper")?.en).toMatch(
+      /accept me to-day/,
+    );
+    expect(hapgood.find((b) => b.id === "mystical-supper")?.el).toMatch(
+      /Τοῦ Δείπνου σου τοῦ μυστικοῦ/,
+    );
+  });
+
   it("phonetic Greek is computed from the resolved Greek", () => {
     const blocks = resolveService(serviceForDate("2027-01-03"), "hapgood");
     expect(blocks.find((b) => b.id === "lord-have-mercy-1")?.phonetic).toBe(
@@ -116,6 +183,23 @@ describe("parish voice and phonetics", () => {
     expect(blocks.find((b) => b.id === "dynamis")?.phonetic).toBe("Dhínamis.");
     expect(blocks.find((b) => b.id === "dynamis-people")?.phonetic).toBe(
       "Dhínamis.",
+    );
+  });
+
+  it("attaches priest prayers and commentary without changing the pew text", () => {
+    const blocks = resolveService(serviceForDate("2027-01-03"), "hapgood");
+    const antiphon = blocks.find((b) => b.id === "antiphon-1-psalm");
+    expect(antiphon?.en).toMatch(/Bless the Lord, O my soul/);
+    expect(antiphon?.priest).toMatch(/whose might is ineffable/);
+    expect(antiphon?.commentary).toMatch(/priest prays quietly/);
+    expect(blocks.find((b) => b.id === "lord-have-mercy-1")?.priest).toBeUndefined();
+
+    const basil = resolveService(serviceForDate("2027-01-01"), "modern");
+    expect(basil.find((b) => b.id === "it-is-meet")?.priest).toMatch(
+      /O Existing One/,
+    );
+    expect(basil.find((b) => b.id === "it-is-meet")?.en).toMatch(
+      /proper and right/,
     );
   });
 });

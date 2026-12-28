@@ -78,4 +78,8 @@ export type ResolvedBlock = {
   chant?: ChantSetting;
   /** Official DCS PDFs. Links only; the files are not in this repo. */
   scores?: ScoreLink[];
+  /** Quiet priest prayer or altar action for the optional Priest column. */
+  priest?: string;
+  /** Original note for the optional Commentary column. */
+  commentary?: string;
 };

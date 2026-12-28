@@ -5,11 +5,16 @@ type Props = {
   showGreek: boolean;
   showPhonetic: boolean;
   showChant: boolean;
+  showPriest: boolean;
+  showCommentary: boolean;
   dateIso: string;
   onDialect: (d: Dialect) => void;
+  onDate: (isoDate: string) => void;
   onToggleGreek: () => void;
   onTogglePhonetic: () => void;
   onToggleChant: () => void;
+  onTogglePriest: () => void;
+  onToggleCommentary: () => void;
   onPrint: () => void;
 };
 
@@ -18,17 +23,29 @@ export function Toolbar({
   showGreek,
   showPhonetic,
   showChant,
+  showPriest,
+  showCommentary,
   dateIso,
   onDialect,
+  onDate,
   onToggleGreek,
   onTogglePhonetic,
   onToggleChant,
+  onTogglePriest,
+  onToggleCommentary,
   onPrint,
 }: Props) {
   return (
     <header className="toolbar no-print">
       <h1>Divine Liturgy</h1>
-      <p className="toolbar-date">Next Sunday {dateIso}</p>
+      <label>
+        Date
+        <input
+          type="date"
+          value={dateIso}
+          onChange={(e) => onDate(e.target.value)}
+        />
+      </label>
       <label>
         Dialect
         <select
@@ -47,6 +64,12 @@ export function Toolbar({
       </button>
       <button type="button" onClick={onToggleChant}>
         {showChant ? "Words only" : "Show how to sing"}
+      </button>
+      <button type="button" onClick={onTogglePriest}>
+        {showPriest ? "Hide priest" : "Priest"}
+      </button>
+      <button type="button" onClick={onToggleCommentary}>
+        {showCommentary ? "Hide commentary" : "Commentary"}
       </button>
       <button type="button" onClick={onPrint}>
         Print
