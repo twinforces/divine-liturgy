@@ -26,7 +26,8 @@ describe("priest and commentary columns", () => {
   it("keeps commentary original and does not use the GOA low-voice label", () => {
     const note = commentaryFor("cherubic", "2027-01-03");
     expect(note).toMatch(/Christ is the one who offers/);
-    expect(priestNoteFor("cherubic", "hapgood")).toMatch(/Secretly/);
+    expect(priestNoteFor("cherubic", "hapgood")).toMatch(/Quietly/);
+    expect(priestNoteFor("cherubic", "hapgood")).not.toMatch(/Secretly/);
     expect(priestNoteFor("cherubic", "hapgood")).not.toMatch(/in a low voice/i);
     expect(priestNoteFor("cherubic", "modern")).not.toMatch(/in a low voice/i);
   });

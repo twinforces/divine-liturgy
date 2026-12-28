@@ -1,5 +1,11 @@
 # RECENTGOALS
 
+## Slice 12: Quietly, not Secretly
+
+- **What:** The Priest column says "Quietly" where the quiet prayers begin.
+- **Why:** The prayers are said quietly. Calling them secret was a joke that does not belong in the reader.
+- **How:** Change the label in `priest-column.ts`. Hash pending.
+
 ## Slice 11: Priest and Commentary columns
 
 - **What:** Optional Priest and Commentary columns sit beside the pew text. Priest carries Hapgood's quiet prayers and altar actions. Commentary explains those moments.

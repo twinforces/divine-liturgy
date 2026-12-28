@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased: Quietly, not Secretly
+
+- **What:** The Priest column labels the quiet prayers "Quietly."
+- **Why:** Those prayers are said in a low voice. They are not secret.
+- **How:** Replace the Hapgood rubric word in `priest-column.ts`. Hash pending.
+
 ## Unreleased: Priest and Commentary columns
 
 - **What:** The reader can show a Priest column and a Commentary column beside the pew text.
