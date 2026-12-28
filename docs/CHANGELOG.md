@@ -4,31 +4,31 @@
 
 - **What:** The reader can show a Priest column and a Commentary column beside the pew text.
 - **Why:** The quiet prayers and altar actions were not in the follow-along. A pew printout still needs those columns off by default.
-- **How:** `priest-column.ts` overlay, resolve attaches the notes, toolbar toggles. Hash pending.
+- **How:** `priest-column.ts` overlay, resolve attaches the notes, toolbar toggles. Hash `c7432317e2aa4f6ce70f2209bdebbc8357850536`.
 
 ## Unreleased: Basil days and the close
 
 - **What:** Basil days print the Liturgy of St. Basil, including "In thee rejoiceth." After "We have seen" the book continues through the chanter's "Blessed be the name of the Lord," the dismissal, and the prayers of thanksgiving.
 - **Why:** The reader has to serve Basil on Basil days. The printed book was ending while the chanter was still saying the close.
-- **How:** `isBasilDay` in the calendar, a Basil overlay, and the missing closing blocks. Hash pending.
+- **How:** `isBasilDay` in the calendar, a Basil overlay, and the missing closing blocks. Hash `c7432317e2aa4f6ce70f2209bdebbc8357850536`.
 
 ## Unreleased: pre-communion prayers
 
 - **What:** Around Communion the people say "I believe, O Lord," "receive me today," and "not unto judgment."
 - **Why:** Those prayers were missing from the follow-along. This parish says them in English before approaching the chalice.
-- **How:** Spoken blocks after the communion hymn. Hapgood thou/thee, original modern you/your, traditional Greek. Hash pending.
+- **How:** Spoken blocks after the communion hymn. Hapgood thou/thee, original modern you/your, traditional Greek. Hash `c7432317e2aa4f6ce70f2209bdebbc8357850536`.
 
 ## Unreleased: table of contents
 
 - **What:** The top of the reader lists the major sections and jumps to each one.
 - **Why:** The Creed and the Lord's Prayer were hard to find in the long follow-along page.
-- **How:** `sectionsFor` in the Model; Contents links and section headings in the view. Hash pending.
+- **How:** `sectionsFor` in the Model; Contents links and section headings in the view. Hash `c7432317e2aa4f6ce70f2209bdebbc8357850536`.
 
 ## Unreleased: spoken Orthodox Lord's Prayer
 
 - **What:** The Lord's Prayer is spoken, not chanted, and uses the Orthodox form: in the heavens, and from the evil one.
 - **Why:** This parish says the prayer. The chant underlay had split "temptation" across syllables, so a search for that word missed it.
-- **How:** Drop the Our Father Mode pl. 4 overlay. Print the spoken text as a paragraph. Hash pending.
+- **How:** Drop the Our Father Mode pl. 4 overlay. Print the spoken text as a paragraph. Hash `c7432317e2aa4f6ce70f2209bdebbc8357850536`.
 
 ## Unreleased: Dynamis echo and parish omissions
 
